@@ -1,0 +1,40 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;  /* щоб вертикально центрувати */
+  padding: 0 40px;
+  height: 40px;         /* фіксована висота */
+  background-color: #1f1f2e;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+
+.navbar a {
+  font-weight: bold;
+  font-size: 16px;
+  color: #e0e0ff; /* світлий відтінок для навігації */
+  transition: transform 0.3s, color 0.3s;
+}
+
+.navbar a:hover {
+  transform: scale(1.1);
+  color: #9ae6b4; /* м'ятний hover */
+}
+
+/* Анімація */
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+

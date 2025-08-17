@@ -1,0 +1,123 @@
+.section:nth-child(2) {
+  background-image: url('/images/img5.jpg');
+}
+
+
+.section:nth-child(3) {
+  background-image: url("/images/img2.jpg");
+}
+
+.section:nth-child(4) {
+  background-image: url("/images/img4.jpg");
+}
+
+.section:nth-child(5) {
+  background-image: url("/images/img3.jpg");
+}
+
+.section:nth-child(6) {
+  background-image: url("/images/img6.jpg");
+}
+
+
+.section:nth-child(2) .title {
+  transform: translateY(-50px); /* підняти вгору */
+}
+
+.section:nth-child(3) .title {
+  text-align: right;
+  padding-right: 40px; /* зсунути праворуч */
+  transform: translateY(-20px)
+}
+
+.section:nth-child(4) .title {
+  transform: translateY(-10px);
+  text-align: left;
+  padding-left: 0px;
+}
+
+.section:nth-child(5) .title {
+  text-align: right;
+  padding-right: 30px;
+  transform: translateY(-200px)
+}
+
+.section:nth-child(6) .title {
+  transform: translateY(-50px);
+}
+
+
+
+
+
+/* Загальні стилі для всіх секцій */
+.section {
+  min-height: 100vh; /* 100% висоти вікна браузера */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;           /* Якщо потрібна центровка */
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+
+
+
+
+
+.content {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  margin: 0;
+  align-items: center;
+  padding: 0 40px; /* залиш трохи простору по боках */
+  flex-wrap: wrap;
+}
+
+
+.reverse {
+  flex-direction: row-reverse;
+}
+
+.text {
+  flex: 1;
+}
+
+.title {
+  font-size: 4.5rem;
+  color: #1f1f2e; /* темний стиль заголовків */
+  cursor: pointer;
+  transition: color 0.3s, text-decoration 0.3s;
+}
+
+.title:hover {
+  color: #ff6b6b;
+  text-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+  transform: translateY(-2px) scale(1.03);
+}
+
+
+.slogan {
+  font-size: 3.2rem;
+  margin-top: 10px;
+  color: #4a4a4a; /* трохи м’якший, ніж #333 */
+}
+
+.image {
+  flex: 1;
+}
+
+.image img {
+  width: 100%;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,13 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-height: 64px;
+  overflow: hidden;
+}
+
+.logoContainer :global(img) {
+  display: inline-block;
+  vertical-align: middle;
+}
+

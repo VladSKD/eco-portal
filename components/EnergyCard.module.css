@@ -1,0 +1,56 @@
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 24px;
+  width: 240px;
+  height: 240px;
+  text-align: center;
+  text-decoration: none; /* Вимикаємо підкреслення */
+  color: #1b1b1b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card:hover {
+  transform: scale(1.05) rotate(-0.5deg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  text-decoration: none; /* Додаємо тут теж */
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #00796b;
+}
+
+.cta {
+  font-size: 0.95rem;
+  color: #00695c;
+  margin-top: auto;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+  text-decoration: none; /* Вимикаємо підкреслення */
+}
+
+.card:hover .cta {
+  opacity: 1;
+  text-decoration: none; /* Вимикаємо підкреслення */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}

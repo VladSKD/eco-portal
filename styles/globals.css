@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f0f3; /* світлий modern-glow фон */
+  color: #1f1f2e;
+  transition: background-color 0.5s, color 0.5s;
+}
+
+h1, h2, h3 {
+  color: #ff6b6b; /* кораловий акцент */
+  transition: color 0.3s;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 12px 24px;
+  background: #9ae6b4; /* м'ятна кнопка */
+  color: #1f1f2e;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #81e0a7;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+a {
+  color: #e0e0ff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover {
+  color: #ff6b6b; /* кораловий hover */
+  text-decoration: underline;
+}

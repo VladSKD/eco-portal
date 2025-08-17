@@ -1,0 +1,23 @@
+footer {
+  padding: 30px 20px;
+  background-color: #1f1f2e; /* темний фон */
+  text-align: center;
+  color: #ccc; /* світло-сірий текст */
+  font-weight: 500;
+  position: relative;
+  bottom: 0;
+  font-size: 16px;
+}
+
+/* Посилання в футері */
+.footerLinks a {
+  margin: 0 12px;
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footerLinks a:hover {
+  color: #9ae6b4; /* м'ятний акцент */
+  text-decoration: underline;
+}
