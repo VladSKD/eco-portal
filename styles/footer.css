@@ -21,3 +21,16 @@ footer {
   color: #9ae6b4; /* м'ятний акцент */
   text-decoration: underline;
 }
+
+/* --- Адаптив для мобільних --- */
+@media (max-width: 600px) {
+  footer {
+    padding: 20px 12px;
+    font-size: 14px;
+  }
+
+  .footerLinks a {
+    margin: 0 8px;
+    font-size: 14px;
+  }
+}

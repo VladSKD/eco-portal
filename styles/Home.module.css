@@ -5,15 +5,13 @@
   color: #2c2c2c;
 }
 
-
-
 /* Navbar */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 16px 32px;
-  background-color: #1f1f2e;; /* або будь-який інший фон */
+  background-color: #1f1f2e; /* або будь-який інший фон */
   position: sticky; /* якщо хочеш, щоб трималося зверху */
   top: 0;
   z-index: 1000;
@@ -52,7 +50,6 @@
   color: inherit;
 }
 
-
 /* Hero Section */
 .hero {
   height: 100vh; /* Займає всю висоту вікна */
@@ -71,7 +68,6 @@
   background-repeat: no-repeat; /* Не повторює */
 }
 
-
 .heroButtons {
   display: flex;
   justify-content: center;
@@ -81,7 +77,6 @@
   margin-top: auto;        /* Підштовхує їх донизу */
   margin-bottom: 100px;     /* Трохи піднімає над краєм */
 }
-
 
 .heroButtons a button {
   width: 180px;
@@ -93,8 +88,6 @@
   transition: transform 0.2s ease;
 }
 
-
-
 .pulse {
   padding: 12px 24px;
   border: none;
@@ -104,6 +97,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
 }
+
 .pulse:hover {
   transform: scale(1.08);
   box-shadow: 0 0 20px rgba(255, 107, 107, 0.6);
@@ -116,12 +110,74 @@
   text-align: center;
   color: #ccc;
 }
+
 .footerLinks a {
   margin: 0 10px;
   color: #ccc;
   text-decoration: none;
 }
+
 .footerLinks a:hover {
   color: #9ae6b4;
   text-decoration: underline;
+}
+
+/* Адаптивність для мобільних до 600px */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  
+  .hero {
+    background-image: url('/images/img1-mobile.jpg');
+  }
+
+
+  .logoText {
+    font-size: 18px;
+  }
+
+  .navLinks {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .navLink {
+    font-size: 14px;
+  }
+
+  .hero {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .heroButtons {
+    margin-bottom: 40px;
+    gap: 12px;
+  }
+
+  .heroButtons a button {
+    width: 140px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .pulse {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .footer {
+    padding: 30px 12px;
+    font-size: 14px;
+  }
+
+  .footerLinks a {
+    margin: 0 6px;
+    font-size: 14px;
+  }
 }

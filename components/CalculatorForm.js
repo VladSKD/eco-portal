@@ -16,29 +16,40 @@ const categories = {
 const USD_TO_EUR = 0.92
 
 export default function CalculatorForm() {
-  const [entries, setEntries] = useState([{ id: Date.now(), category: 'organic', weight: '' }])
+  // Стан списку записів (кожен — категорія + вага)
+  const [entries, setEntries] = useState([
+    { id: Date.now(), category: 'organic', weight: '' }
+  ])
+
+  // Стан результату підрахунку
   const [result, setResult] = useState(null)
 
+  // Обробник зміни в полі select або input
   const handleChange = (id, field, value) => {
     setEntries(prev =>
-      prev.map(entry =>
-        entry.id === id ? { ...entry, [field]: value } : entry
-      )
+      prev.map(entry => entry.id === id ? { ...entry, [field]: value } : entry)
     )
   }
 
+  // Додати новий запис (нова категорія)
   const addEntry = () => {
     setEntries(prev => [...prev, { id: Date.now(), category: 'organic', weight: '' }])
   }
 
+  // Видалити запис за id
   const deleteEntry = (id) => {
     setEntries(prev => prev.filter(entry => entry.id !== id))
   }
 
+  // Обробник форми — обчислення сумарних значень
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    let totalUSD = 0, totalEUR = 0, totalCO2 = 0, totalEnergy = 0, totalTrees = 0
+    let totalUSD = 0
+    let totalEUR = 0
+    let totalCO2 = 0
+    let totalEnergy = 0
+    let totalTrees = 0
 
     for (const { category, weight } of entries) {
       const w = parseFloat(weight)
@@ -53,7 +64,7 @@ export default function CalculatorForm() {
     }
 
     if (totalUSD === 0) {
-      alert("Please enter at least one valid weight.")
+      alert('Please enter at least one valid weight.')
       return
     }
 
@@ -62,10 +73,10 @@ export default function CalculatorForm() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="calculator-form">
+      <form onSubmit={handleSubmit} className="calculator-form" noValidate>
         <h2>Waste Calculator</h2>
 
-        {entries.map((entry) => (
+        {entries.map(entry => (
           <div key={entry.id} className="entry-row">
             <label>
               Category:
@@ -79,41 +90,47 @@ export default function CalculatorForm() {
               </select>
             </label>
 
-            <label>
-              Weight (kg):
+            <div className="weight-group">
+              <label htmlFor={`weight-${entry.id}`}>Weight (kg):</label>
               <input
+                id={`weight-${entry.id}`}
                 type="number"
                 min="0"
                 step="any"
                 value={entry.weight}
                 onChange={e => handleChange(entry.id, 'weight', e.target.value)}
+                placeholder="Enter weight"
               />
-            </label>
+            </div>
 
             <button
               type="button"
               className="delete-button"
-              onClick={() => deleteEntry(entry.id)}
               aria-label="Delete category"
+              onClick={() => deleteEntry(entry.id)}
             >
               🗑️
             </button>
           </div>
         ))}
+
+        <div className="buttons-container">
+          <button
+            type="button"
+            className="add-button"
+            onClick={addEntry}
+          >
+            ➕ Add Waste Category
+          </button>
+
+          <button type="submit" className="calculate-button">
+            Calculate Total
+          </button>
+        </div>
       </form>
 
-      <div className="buttons-container">
-        <button type="button" onClick={addEntry} className="add-button">
-          ➕ Add Waste Category
-        </button>
-
-        <button onClick={handleSubmit} className="calculate-button">
-          Calculate Total
-        </button>
-      </div>
-
       {result && (
-        <div className="result-box">
+        <div className="result-box" role="region" aria-live="polite">
           <p><strong>Total Value:</strong> ${result.totalUSD.toFixed(2)} / €{result.totalEUR.toFixed(2)}</p>
           <p><strong>CO₂ Saved:</strong> {result.totalCO2.toFixed(2)} kg</p>
           <p><strong>Energy Saved:</strong> {result.totalEnergy.toFixed(2)} kWh</p>
@@ -144,6 +161,7 @@ export default function CalculatorForm() {
           gap: 1rem;
           justify-content: space-between;
           align-items: center;
+          flex-wrap: wrap;
         }
 
         label {
@@ -154,12 +172,14 @@ export default function CalculatorForm() {
           font-size: 0.9rem;
         }
 
-        select, input {
+        select,
+        input {
           margin-top: 0.3rem;
           padding: 8px 12px;
           font-size: 1rem;
           border-radius: 4px;
           border: 1px solid #ccc;
+          min-width: 100px;
         }
 
         .delete-button {
@@ -178,11 +198,10 @@ export default function CalculatorForm() {
         }
 
         .buttons-container {
-          max-width: 500px;
-          margin: 0 auto 2rem;
           display: flex;
           justify-content: center;
           gap: 1rem;
+          flex-wrap: wrap;
         }
 
         button {
@@ -221,6 +240,29 @@ export default function CalculatorForm() {
           border-radius: 8px;
           color: #155724;
           font-weight: 600;
+          white-space: pre-line;
+        }
+
+        @media (max-width: 600px) {
+          .entry-row {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          label {
+            min-width: auto;
+          }
+
+          select,
+          input {
+            width: 100%;
+            min-width: auto;
+          }
+
+          .buttons-container {
+            flex-direction: column;
+            gap: 0.5rem;
+          }
         }
       `}</style>
     </>

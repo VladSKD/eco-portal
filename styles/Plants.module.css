@@ -38,3 +38,21 @@
 .button:hover {
   background-color: #276428;
 }
+
+/* Адаптив для телефонів */
+@media (max-width: 600px) {
+  .card {
+    width: 100%;         /* Картка на всю ширину контейнера */
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 1.1rem;   /* Трохи менший текст */
+  }
+
+  .button {
+    width: 100%;         /* Кнопка на всю ширину */
+    padding: 12px 0;
+    font-size: 1.1rem;
+  }
+}

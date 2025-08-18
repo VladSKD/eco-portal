@@ -160,13 +160,13 @@ export default function ContactPage() {
         <div className={styles.support}>
           <div className={styles.bankBlock}>
             <h4>PrivatBank</h4>
-            <p><strong>Card number:</strong><br /> 5168 7456 1234 5678</p>
+            <p><strong>Card number:</strong><br />4149 6090 5413 9029</p>
             <p><strong>Recipient:</strong><br /> Pysmak Vladyslav</p>
           </div>
           <div className={styles.bankBlock}>
             <h4>Monobank</h4>
-            <p><strong>Card number:</strong><br /> 5375 4141 1234 5678</p>
-            <p><strong>Recipient:</strong><br /> Pysʹmak Vladyslav</p>
+            <p><strong>Card number:</strong><br /> 4441 1110 7756 4627</p>
+            <p><strong>Recipient:</strong><br /> Pysmak Vladyslav</p>
           </div>
         </div>
       </section>

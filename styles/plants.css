@@ -37,3 +37,17 @@
   color: #ffffff;
   transform: scale(1.05);
 }
+
+/* Адаптив для телефонів */
+@media (max-width: 600px) {
+  .plant-card {
+    width: 100%;       /* Займає всю ширину контейнера */
+    padding: 15px;
+  }
+  
+  .plant-card button {
+    width: 100%;       /* Кнопка на всю ширину картки */
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+}

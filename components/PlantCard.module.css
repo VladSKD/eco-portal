@@ -2,6 +2,7 @@
   width: 240px;
   height: 260px;
   perspective: 1000px;
+  margin: 0 auto;
 }
 
 .inner {
@@ -11,7 +12,6 @@
   transition: transform 0.8s;
   transform-style: preserve-3d;
   will-change: transform;
-  
 }
 
 .card:hover .inner {
@@ -33,6 +33,7 @@
   backface-visibility: hidden;
   padding: 20px;
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .front {
@@ -69,4 +70,41 @@
 
 .button:hover {
   background-color: #1b5e20;
+}
+
+/* --- Адаптив для мобільних --- */
+@media (max-width: 600px) {
+  .card {
+    width: 90%;
+    max-width: 320px;
+    height: auto; /* висота під контент */
+    margin: 20px auto;
+  }
+
+  .front, .back {
+    position: relative; /* щоб не накладались, оскільки height auto */
+    height: auto;
+    padding: 15px;
+  }
+
+  .inner {
+    height: auto;
+  }
+
+  .emoji {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    margin-top: 12px;
+  }
+
+  
 }

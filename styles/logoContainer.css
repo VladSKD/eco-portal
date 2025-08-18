@@ -11,3 +11,15 @@
   vertical-align: middle;
 }
 
+/* Адаптивність для мобільних екранів до 600px */
+@media (max-width: 600px) {
+  .logoContainer {
+    gap: 6px;              /* зменшуємо відступ між елементами */
+    max-height: 48px;      /* зменшуємо максимальну висоту */
+  }
+
+  .logoContainer :global(img) {
+    max-height: 40px;      /* зменшуємо розмір логотипу */
+    width: auto;
+  }
+}

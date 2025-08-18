@@ -9,7 +9,40 @@ form {
   border-radius: 20px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
   animation: slideUp 0.7s ease-out;
+
+  box-sizing: border-box;
+  overflow-x: hidden; /* прибирає горизонтальний скрол */
 }
+
+.weight-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 160px;
+  width: 100%;
+}
+
+.weight-group label {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 80px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.weight-group input {
+  flex-grow: 1;
+  max-width: 120px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+
+
+
 
 /* Введення */
 input, select {
@@ -20,6 +53,8 @@ input, select {
   font-size: 16px;
   transition: 0.3s ease;
   color: #1e2a38;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 input:focus,
@@ -67,6 +102,33 @@ button:hover {
 label {
   font-weight: 600;
   color: #1f2d3d;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Блок для ваги - label і input в один рядок */
+.weight-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 160px; /* максимум ширини для блоку ваги */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.weight-group label {
+  margin-bottom: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 70px; /* задаємо мінімальну ширину для label */
+}
+
+.weight-group input {
+  width: 100%;
+  padding: 12px 10px;
+  font-size: 16px;
+  box-sizing: border-box;
+  max-width: 120px; /* обмежуємо ширину input ваги */
 }
 
 /* Анімації */
@@ -78,4 +140,72 @@ label {
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Адаптивність для мобільних */
+@media (max-width: 600px) {
+  form {
+    padding: 20px;
+    max-width: 90vw;
+    margin: 20px auto;
+    gap: 14px;
+  }
+
+  input, select {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .resultBox {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .resultBox p {
+    margin: 6px 0;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  .weight-group {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+  }
+
+  .weight-group label {
+    white-space: normal;
+    min-width: auto;
+    margin-bottom: 4px;
+  }
+
+  .weight-group input {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* weight-group на мобільних у стовпчик */
+  .weight-group {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  .weight-group label {
+    margin-bottom: 0;
+    white-space: normal;
+    min-width: auto;
+  }
+
+  .weight-group input {
+    max-width: 100%; /* input ваги займає всю ширину контейнера */
+  }
 }

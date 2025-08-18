@@ -1,7 +1,7 @@
 .container {
   max-width: 900px;
-  margin: 40px auto;
-  padding: 20px;
+  margin: 0 auto 40px;  /* зверху 0, знизу 40px */
+  padding: 0 20px 20px; /* зверху 0, по боках 20px, знизу 20px */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #2e7d32; /* зелений відтінок */
   background-color: #f0fbf5;
@@ -11,10 +11,11 @@
 
 .title {
   font-size: 2.8rem;
-  margin-bottom: 20px;
+  margin: 0 0 20px 0; /* зверху 0, знизу 20px */
   text-align: center;
 }
 
+/* Решта твого CSS без змін */
 .contentWrapper {
   display: flex;
   gap: 30px;
@@ -60,4 +61,56 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   max-width: 100%;
   height: auto;
+}
+
+/* Адаптив для телефонів */
+@media (max-width: 600px) {
+  .container {
+    margin: 0 10px 4;
+    padding: 0 15px 15px;
+  }
+
+  .title {
+    font-size: 2rem;
+    margin: 0 0 15px 0;
+  }
+
+  .contentWrapper {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .textSection {
+    min-width: auto;
+    flex: none;
+  }
+
+  .intro {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .subTitle {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
+
+  .list {
+    font-size: 0.95rem;
+    padding-left: 15px;
+  }
+
+  .imageSection {
+    flex-basis: auto;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .imageSection img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
 }

@@ -2,7 +2,6 @@
   background-image: url('/images/img5.jpg');
 }
 
-
 .section:nth-child(3) {
   background-image: url("/images/img2.jpg");
 }
@@ -19,15 +18,14 @@
   background-image: url("/images/img6.jpg");
 }
 
-
 .section:nth-child(2) .title {
-  transform: translateY(-50px); /* підняти вгору */
+  transform: translateY(-50px);
 }
 
 .section:nth-child(3) .title {
   text-align: right;
-  padding-right: 40px; /* зсунути праворуч */
-  transform: translateY(-20px)
+  padding-right: 40px;
+  transform: translateY(-20px);
 }
 
 .section:nth-child(4) .title {
@@ -39,33 +37,24 @@
 .section:nth-child(5) .title {
   text-align: right;
   padding-right: 30px;
-  transform: translateY(-200px)
+  transform: translateY(-200px);
 }
 
 .section:nth-child(6) .title {
   transform: translateY(-50px);
 }
 
-
-
-
-
 /* Загальні стилі для всіх секцій */
 .section {
-  min-height: 100vh; /* 100% висоти вікна браузера */
+  min-height: 100vh;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  display: flex;           /* Якщо потрібна центровка */
+  display: flex;
   align-items: center;
   justify-content: center;
   color: white;
 }
-
-
-
-
-
 
 .content {
   display: flex;
@@ -73,10 +62,9 @@
   width: 100%;
   margin: 0;
   align-items: center;
-  padding: 0 40px; /* залиш трохи простору по боках */
+  padding: 0 40px;
   flex-wrap: wrap;
 }
-
 
 .reverse {
   flex-direction: row-reverse;
@@ -88,9 +76,9 @@
 
 .title {
   font-size: 4.5rem;
-  color: #1f1f2e; /* темний стиль заголовків */
+  color: #1f1f2e;
   cursor: pointer;
-  transition: color 0.3s, text-decoration 0.3s;
+  transition: color 0.3s, text-decoration 0.3s, transform 0.3s;
 }
 
 .title:hover {
@@ -99,11 +87,10 @@
   transform: translateY(-2px) scale(1.03);
 }
 
-
 .slogan {
   font-size: 3.2rem;
   margin-top: 10px;
-  color: #4a4a4a; /* трохи м’якший, ніж #333 */
+  color: #4a4a4a;
 }
 
 .image {
@@ -120,4 +107,71 @@
 .image img:hover {
   transform: scale(1.05);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Адаптивність для телефонів */
+@media (max-width: 600px) {
+  .section {
+    min-height: auto;
+    padding: 40px 20px;
+    background-position: center top;
+  }
+
+  .section:nth-child(1),
+  .section:nth-child(3),
+  .section:nth-child(5) {
+    background-image: linear-gradient(135deg, #e0f7ec, #dce3f7);
+  }
+
+  .section:nth-child(2),
+  .section:nth-child(4),
+  .section:nth-child(6) {
+    background-image: linear-gradient(135deg, #ffc1c1, #ffe0e0);
+  }
+
+
+  /* Відміна зсувів заголовків на мобільних */
+  .section:nth-child(2) .title,
+  .section:nth-child(3) .title,
+  .section:nth-child(4) .title,
+  .section:nth-child(5) .title,
+  .section:nth-child(6) .title {
+    transform: none !important;
+    text-align: center !important;
+    padding: 0 !important;
+  }
+
+  .content {
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px;
+  }
+
+  .reverse {
+    flex-direction: column;
+  }
+
+  .text {
+    flex: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .slogan {
+    font-size: 1.8rem;
+  }
+
+  .image {
+    flex: none;
+    width: 100%;
+  }
+
+  .image img {
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
 }

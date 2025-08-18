@@ -15,6 +15,7 @@ export default function Footer() {
           <Link href="/education">Learn</Link>
           <Link href="/renewable">Renewable</Link>
           <Link href="/game">Game</Link>
+          <Link href="/contact">Contacts</Link>
         </div>
         <p>© 2025 Eco Portal. All rights reserved. SKD.</p>
       </div>
